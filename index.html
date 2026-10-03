@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vidhya Harini</title>
+<meta name="description" content="Vidhya Harini Vijayarajan Sangeetha: Data Analysis student at the University of Messina. Projects in NLP, machine learning, databases and secure software.">
+<meta property="og:title" content="Vidhya Harini · Portfolio">
+<meta property="og:description" content="Projects in NLP, machine learning, databases and secure software.">
+<meta property="og:image" content="photo.jpg">
+<link rel="icon" href="photo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: single warm column, a notebook-cell hero, project grid, timeline, compact facts. */
+:root{
+  --bg:#FBF6F1; --surface:#FFFFFF; --sunk:#F3EBE3; --line:#E6D9CC;
+  --fg:#2B211C; --muted:#6E5F55;
+  --accent:#C2410C; --accent-soft:#FDE6D3; --marigold:#E8A33D;
+  --teal:#0F6E68; --teal-soft:#D9EEEA;
+  --display:"Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --body:"Figtree", "Segoe UI", system-ui, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --r:14px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#191412; --surface:#231C19; --sunk:#2B2320; --line:#3A302B;
+  --fg:#F4EAE2; --muted:#B5A498;
+  --accent:#FB8B4E; --accent-soft:#3A2418; --marigold:#F2B65A;
+  --teal:#5CC9BE; --teal-soft:#16302D; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#191412; --surface:#231C19; --sunk:#2B2320; --line:#3A302B;
+  --fg:#F4EAE2; --muted:#B5A498;
+  --accent:#FB8B4E; --accent-soft:#3A2418; --marigold:#F2B65A;
+  --teal:#5CC9BE; --teal-soft:#16302D; color-scheme:dark;}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--display);line-height:1.1;text-wrap:balance;margin:0}
+p{margin:0}
+.wrap{max-width:1040px;margin:0 auto;padding-inline:20px}
+
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
+.brand{font-family:var(--mono);font-size:14px;font-weight:500;text-decoration:none}
+.brand b{color:var(--accent);font-weight:500}
+.nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:14px}
+.nav ul a{text-decoration:none;color:var(--muted)}
+.nav ul a:hover{color:var(--fg)}
+@media (max-width:640px){.nav ul{display:none}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 15px/1 var(--body);padding:12px 18px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);text-decoration:none;cursor:pointer;transition:transform .15s ease,border-color .15s ease}
+.btn:hover{transform:translateY(-1px);border-color:var(--muted)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme="dark"] .btn.primary{color:#1A120E}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn.primary{color:#1A120E}}
+.btn svg{width:17px;height:17px;flex:none}
+.btn-sm{padding:9px 14px;font-size:14px}
+
+/* hero */
+.hero{padding-block:64px 56px;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+@media (max-width:860px){.hero{grid-template-columns:1fr;gap:36px;padding-block:40px}}
+.hello{font-family:var(--mono);font-size:14px;color:var(--teal);margin-bottom:14px}
+.hero h1{font-size:clamp(2.5rem,6vw,4.1rem);font-weight:700;letter-spacing:-.02em}
+.hero h1 .hl{background:linear-gradient(transparent 62%,var(--accent-soft) 62%);padding-inline:2px}
+.lede{font-size:1.15rem;color:var(--muted);max-width:34em;margin-top:18px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.dl-note{font-size:13px;color:var(--muted);margin-top:10px;min-height:1.2em}
+
+.cell{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 18px 40px -28px rgba(80,40,10,.35);min-width:0}
+.cell-head{display:flex;align-items:center;gap:14px;padding:18px}
+.cell-head img{width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid var(--marigold);flex:none}
+.cell-head .who{font-family:var(--display);font-weight:700;font-size:1.15rem;line-height:1.2}
+.cell-head .where{font-size:14px;color:var(--muted)}
+.code{font-family:var(--mono);font-size:13px;line-height:1.75;background:var(--sunk);padding:14px 18px 18px;border-top:1px solid var(--line);overflow-x:auto}
+.code .p{color:var(--teal)} .code .k{color:var(--accent)} .code .s{color:var(--fg)} .code .c{color:var(--muted)}
+.code pre{margin:0;white-space:pre}
+
+/* sections */
+section{padding-block:56px;border-top:1px solid var(--line)}
+.eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--teal);margin-bottom:10px}
+h2{font-size:clamp(1.8rem,3.6vw,2.4rem);font-weight:700;letter-spacing:-.015em;margin-bottom:28px}
+
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:40px}
+@media (max-width:760px){.about{grid-template-columns:1fr}}
+.about p+p{margin-top:14px}
+.about .prose{max-width:62ch;min-width:0}
+.facts{display:grid;gap:12px;align-content:start}
+.fact{display:flex;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:1px dashed var(--line);font-size:15px}
+.fact span:first-child{color:var(--muted)}
+.fact span:last-child{text-align:right;font-weight:500}
+
+/* projects */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media (max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+.proj{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:12px;transition:border-color .15s ease,transform .15s ease}
+.proj:hover{border-color:var(--marigold);transform:translateY(-2px)}
+.proj .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.proj .kind{font-family:var(--mono);font-size:12px;color:var(--accent)}
+.proj .when{font-family:var(--mono);font-size:12px;color:var(--muted);white-space:nowrap}
+.proj h3{font-size:1.3rem;font-weight:700}
+.proj p{color:var(--muted);font-size:15px}
+.stat{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px;row-gap:2px;padding:10px 12px;background:var(--teal-soft);border-radius:10px;font-size:14px}
+.stat b{font-family:var(--mono);font-weight:500;color:var(--teal)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
+.tag{font-family:var(--mono);font-size:12px;padding:3px 9px;border-radius:999px;background:var(--sunk);color:var(--fg)}
+.proj .links{display:flex;gap:16px;font-size:14px;font-weight:600}
+.proj .links a{text-decoration:none;color:var(--accent)}
+.proj .links a:hover{text-decoration:underline}
+
+/* experience timeline */
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:150px 1fr;gap:24px;padding-block:20px;border-bottom:1px solid var(--line)}
+.tl li:last-child{border-bottom:0}
+@media (max-width:640px){.tl li{grid-template-columns:1fr;gap:6px}}
+.tl .date{font-family:var(--mono);font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;padding-top:3px}
+.tl h3{font-size:1.15rem;font-weight:700}
+.tl .org{color:var(--teal);font-weight:600;font-size:15px}
+.tl .org em{font-style:normal;color:var(--muted);font-weight:400}
+.tl p{color:var(--muted);font-size:15px;margin-top:6px;max-width:66ch}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+@media (max-width:860px){.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:460px){.skills{grid-template-columns:1fr}}
+.skills h3{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--accent);text-transform:lowercase;margin-bottom:10px}
+.skills ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:15px}
+
+/* edu / languages */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+@media (max-width:760px){.two{grid-template-columns:1fr}}
+.edu{display:grid;gap:16px}
+.edu div{display:grid;gap:2px}
+.edu b{font-weight:600}
+.edu span{color:var(--muted);font-size:15px}
+.langs{display:grid;gap:10px}
+.lang{display:grid;grid-template-columns:80px 1fr 64px;align-items:center;gap:12px;font-size:15px}
+.bar{height:8px;background:var(--sunk);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--marigold);border-radius:99px}
+.lang code{font-family:var(--mono);font-size:12px;color:var(--muted);text-align:right}
+.certs{margin-top:28px;font-size:14px;color:var(--muted)}
+.certs b{color:var(--fg);font-weight:600}
+
+/* contact */
+.contact{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:36px;display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center}
+@media (max-width:760px){.contact{grid-template-columns:1fr;padding:24px}}
+.contact h2{margin-bottom:10px}
+.contact p{color:var(--muted)}
+.clist{display:grid;gap:10px}
+.crow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);min-width:0}
+.crow .lbl{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.crow .val{font-weight:600;font-size:15px;overflow-wrap:anywhere;user-select:all}
+.crow a.val{text-decoration:none}
+.crow a.val:hover{color:var(--accent)}
+.copy{font:500 13px var(--body);border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;padding:6px 10px;cursor:pointer;flex:none}
+footer{padding-block:32px 48px;font-family:var(--mono);font-size:12px;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top">vidhya<b>.</b>harini</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="btn btn-sm primary" href="Vidhya-Harini-CV.pdf" download>Resume</a>
+  </div>
+</nav>
+
+<main class="wrap" id="top">
+  <header class="hero">
+    <div>
+      <div class="hello">// hello, I'm</div>
+      <h1>Vidhya Harini<br>Vijayarajan <span class="hl">Sangeetha</span></h1>
+      <p class="lede">Final-year Data Analysis student at the University of Messina. I build NLP models with Transformers, secure web applications, and data pipelines that turn raw data into clear decisions.</p>
+      <div class="cta">
+        <a class="btn primary" href="Vidhya-Harini-CV.pdf" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          Download resume
+        </a>
+        <a class="btn" href="https://github.com/vidhyaharini0" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+          GitHub
+        </a>
+        <a class="btn" href="https://www.linkedin.com/in/vidhya-harini-vijayarajan-sangeetha/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+          LinkedIn
+        </a>
+      </div>
+      
+    </div>
+
+    <div class="cell" aria-label="Profile summary">
+      <div class="cell-head">
+        <img src="photo.jpg" alt="Portrait of Vidhya Harini">
+        <div>
+          <div class="who">Vidhya Harini</div>
+          <div class="where">Data Analysis · Messina, Italy</div>
+        </div>
+      </div>
+      <div class="code"><pre><span class="p">In [1]:</span> <span class="s">vidhya.describe()</span>
+<span class="c">Out[1]:</span>
+<span class="k">degree   </span> BSc Data Analysis, UniMe
+<span class="k">focus    </span> NLP · ML · secure software
+<span class="k">models   </span> RoBERTa, DistilBERT, mBERT
+<span class="k">stack    </span> Python, Flask, SQL, Docker
+<span class="k">databases</span> MySQL, MongoDB, Neo4j,
+          Redis, Cassandra
+<span class="k">next     </span> graduate studies in AI
+<span class="c">dtype: curiosity</span></pre></div>
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="eyebrow">About</div>
+    <h2>Data, models, and making them safe to use</h2>
+    <div class="about">
+      <div class="prose">
+        <p>I'm in the final year of a Bachelor's in Data Analysis at the University of Messina. My coursework spans data science, machine learning, statistics, database systems, and software engineering, and I've put it to work in research, internships, and projects.</p>
+        <p>I've designed sentiment and emotion analysis systems with Transformer models, built web applications with role-based access control and cryptographic integrity checks, benchmarked relational and NoSQL databases, and shipped full-stack apps.</p>
+        <p>Next, I want to pursue graduate studies in artificial intelligence, data science, and secure software systems, and work on research that solves real problems.</p>
+      </div>
+      <div class="facts">
+        <div class="fact"><span>Studying</span><span>BSc Data Analysis</span></div>
+        <div class="fact"><span>University</span><span>Univ. of Messina</span></div>
+        <div class="fact"><span>Based in</span><span>Messina, Italy</span></div>
+        <div class="fact"><span>Languages</span><span>Tamil, English, Hindi, Telugu, Italian</span></div>
+        <div class="fact"><span>Off the clock</span><span>Thriller K-dramas &amp; anime</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="eyebrow">Projects</div>
+    <h2>Things I've built</h2>
+    <div class="grid">
+
+      <article class="proj">
+        <div class="top"><span class="kind">security · forensics</span><span class="when">2026</span></div>
+        <h3>Digital Evidence &amp; Integrity Management System</h3>
+        <p>A Flask web app for managing investigation cases and digital evidence. A chain-of-custody graph engine verifies each item's history and flags tampering, and an Isolation Forest model scores risk.</p>
+        <div class="stat"><b>SHA-256 · Ed25519 · AES-256-GCM</b><span>with 2FA, RBAC and an immutable audit trail</span></div>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">SQLAlchemy</span><span class="tag">scikit-learn</span><span class="tag">Chart.js</span></div>
+        <div class="links"><a href="https://github.com/vidhyaharini0/DEICMS-SS" target="_blank" rel="noopener">View code →</a></div>
+      </article>
+
+      <article class="proj">
+        <div class="top"><span class="kind">nlp · research</span><span class="when">2025</span></div>
+        <h3>Brand Reputation Analysis with Transformers</h3>
+        <p>Research internship at the University of Messina. Combines sentiment, emotion, and emoji signals from tweets into a Net Brand Reputation score across global brands, using an ensemble of Transformer models.</p>
+        <div class="stat"><b>5 models compared</b><span>Twitter-RoBERTa, DistilBERT, mBERT, GoEmotions, DistilRoBERTa</span></div>
+        <div class="tags"><span class="tag">PyTorch</span><span class="tag">Hugging Face</span><span class="tag">pandas</span><span class="tag">Seaborn</span></div>
+        <div class="links"><a href="https://github.com/vidhyaharini0/Brand-Reputation-Analysis" target="_blank" rel="noopener">View code →</a></div>
+      </article>
+
+      <article class="proj">
+        <div class="top"><span class="kind">databases</span><span class="when">2025</span></div>
+        <h3>Database Performance Benchmarking</h3>
+        <p>Benchmarked MySQL, MongoDB, Neo4j, Redis, and Cassandra on more than a million records, then tuned batching and indexes to fix bottlenecks.</p>
+        <div class="stat"><b>10–100×</b><span>faster queries from indexing strategies</span></div>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Docker</span><span class="tag">MongoDB</span><span class="tag">Neo4j</span><span class="tag">Cassandra</span></div>
+        <div class="links"><a href="https://github.com/vidhyaharini0/Database-Performance-Benchmarking" target="_blank" rel="noopener">View code →</a></div>
+      </article>
+
+      <article class="proj">
+        <div class="top"><span class="kind">full-stack web</span><span class="when">2025</span></div>
+        <h3>Papa's Pizzeria</h3>
+        <p>A food-ordering platform with separate customer and admin sides: 11 responsive pages, a 6-table relational schema, and an admin dashboard with live metrics.</p>
+        <div class="stat"><b>−40%</b><span>server load with session-based carts</span></div>
+        <div class="tags"><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">JavaScript</span><span class="tag">Docker</span></div>
+        <div class="links"><a href="https://github.com/vidhyaharini0/Papas-Pizzeria" target="_blank" rel="noopener">View code →</a></div>
+      </article>
+
+      <article class="proj">
+        <div class="top"><span class="kind">machine learning</span><span class="when">2024</span></div>
+        <h3>Customer Churn Prediction</h3>
+        <p>Predicted which telecom customers are likely to leave, using Random Forest and Gradient Boosting with engineered features and 5-fold cross-validation.</p>
+        <div class="stat"><b>32.7%</b><span>of importance from monthly charges, the top predictor</span></div>
+        <div class="tags"><span class="tag">pandas</span><span class="tag">scikit-learn</span><span class="tag">Jupyter</span></div>
+        <div class="links"><a href="https://github.com/vidhyaharini0" target="_blank" rel="noopener">GitHub profile →</a></div>
+      </article>
+
+      <article class="proj">
+        <div class="top"><span class="kind">machine learning</span><span class="when">2024</span></div>
+        <h3>Emotion Classification from ECG</h3>
+        <p>Classified baseline, neutral, and fear states from ECG signals. Heart rate variability features turned out to be the strongest predictors.</p>
+        <div class="stat"><b>PCA → 3</b><span>components kept accuracy while cutting model cost</span></div>
+        <div class="tags"><span class="tag">scikit-learn</span><span class="tag">PCA</span><span class="tag">GridSearchCV</span></div>
+        <div class="links"><a href="https://github.com/vidhyaharini0" target="_blank" rel="noopener">GitHub profile →</a></div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="eyebrow">Experience</div>
+    <h2>Where I've worked</h2>
+    <ol class="tl">
+      <li>
+        <div class="date">Dec 2025 – Jan 2026</div>
+        <div>
+          <h3>Cybersecurity job simulation</h3>
+          <div class="org">Telstra <em>· virtual internship</em></div>
+          <p>Detected a Spring4Shell zero-day in firewall logs, wrote a Python firewall rule to block the exploit traffic, and authored the postmortem.</p>
+        </div>
+      </li>
+      <li>
+        <div class="date">Sep – Dec 2025</div>
+        <div>
+          <h3>Research intern, data analyst</h3>
+          <div class="org">University of Messina <em>· Informatics</em></div>
+          <p>Built the brand reputation framework above, evaluating models with accuracy, F1, ROC-AUC, and confusion matrices.</p>
+        </div>
+      </li>
+      <li>
+        <div class="date">Jul 2025</div>
+        <div>
+          <h3>Cybersecurity job simulation</h3>
+          <div class="org">Mastercard <em>· virtual internship</em></div>
+          <p>Analysed phishing emails with the SLAM method and wrote training material that helps non-technical staff spot and report them.</p>
+        </div>
+      </li>
+      <li>
+        <div class="date">Mar – Apr 2025</div>
+        <div>
+          <h3>Data analytics job simulation</h3>
+          <div class="org">Deloitte <em>· virtual internship</em></div>
+          <p>Built Tableau dashboards and ran anomaly detection in Excel to support forensic reporting for stakeholders.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section id="skills">
+    <div class="eyebrow">Skills</div>
+    <h2>My toolkit</h2>
+    <div class="skills">
+      <div><h3>languages</h3><ul><li>Python</li><li>SQL</li><li>JavaScript</li><li>HTML &amp; CSS</li><li>PHP</li></ul></div>
+      <div><h3>ml &amp; nlp</h3><ul><li>Transformers / Hugging Face</li><li>PyTorch</li><li>scikit-learn</li><li>Statistical analysis</li><li>Data mining</li></ul></div>
+      <div><h3>data &amp; bi</h3><ul><li>MySQL · MongoDB · Neo4j</li><li>Redis · Cassandra</li><li>Tableau · Power BI</li><li>Excel (advanced)</li><li>Matplotlib · Seaborn</li></ul></div>
+      <div><h3>engineering &amp; security</h3><ul><li>Flask</li><li>Docker</li><li>Git &amp; GitHub</li><li>Cryptography</li><li>Digital forensics</li></ul></div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="two">
+      <div>
+        <div class="eyebrow">Education</div>
+        <h2>Learning</h2>
+        <div class="edu">
+          <div><b>BSc Data Analysis</b><span>University of Messina · 2021 – present</span></div>
+          <div><b>Higher Secondary School</b><span>Sri Chaitanya Junior Kalasala, Hyderabad · 91%</span></div>
+          <div><b>Secondary School</b><span>Sri Chaitanya School, Hyderabad · 9.7 CGPA</span></div>
+        </div>
+        <p class="certs"><b>Certifications:</b> Microsoft Power BI, Cyber Security, Cloud Computing &amp; Big Data, Data Mining, MySQL, Excel for Data Analysis (MSME TDC-PPDC), and Responsive Web Design (freeCodeCamp).</p>
+      </div>
+      <div>
+        <div class="eyebrow">Languages</div>
+        <h2>I speak</h2>
+        <div class="langs">
+          <div class="lang"><span>Tamil</span><div class="bar"><i style="width:100%"></i></div><code>native</code></div>
+          <div class="lang"><span>English</span><div class="bar"><i style="width:72%"></i></div><code>B2</code></div>
+          <div class="lang"><span>Hindi</span><div class="bar"><i style="width:72%"></i></div><code>B2</code></div>
+          <div class="lang"><span>Telugu</span><div class="bar"><i style="width:72%"></i></div><code>B2</code></div>
+          <div class="lang"><span>Italian</span><div class="bar"><i style="width:36%"></i></div><code>A2</code></div>
+          <div class="lang"><span>French</span><div class="bar"><i style="width:18%"></i></div><code>A1</code></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact">
+      <div>
+        <div class="eyebrow">Contact</div>
+        <h2>Let's talk</h2>
+        <p>I'm open to graduate programmes, research collaborations, and internships in AI, data science, and secure software.</p>
+        <div class="cta"><a class="btn primary" href="Vidhya-Harini-CV.pdf" download>Download resume</a></div>
+      </div>
+      <div class="clist">
+        <div class="crow"><div><div class="lbl">email</div><a class="val" id="email" href="mailto:vidhyaharini07@gmail.com">vidhyaharini07@gmail.com</a></div><button class="copy" type="button" id="copy-email">Copy</button></div>
+        <div class="crow"><div><div class="lbl">linkedin</div><a class="val" href="https://www.linkedin.com/in/vidhya-harini-vijayarajan-sangeetha/" target="_blank" rel="noopener">vidhya-harini-vijayarajan-sangeetha</a></div></div>
+        <div class="crow"><div><div class="lbl">github</div><a class="val" href="https://github.com/vidhyaharini0" target="_blank" rel="noopener">vidhyaharini0</a></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 Vidhya Harini Vijayarajan Sangeetha</footer>
+
+<script>
+(function(){
+
+  const copyBtn = document.getElementById('copy-email');
+  copyBtn.addEventListener('click', () => {
+    const t = document.getElementById('email').textContent;
+    const done = () => { copyBtn.textContent = 'Copied'; setTimeout(() => copyBtn.textContent = 'Copy', 1600); };
+    try {
+      navigator.clipboard.writeText(t).then(done, () => selectEmail());
+    } catch (e) { selectEmail(); }
+  });
+  function selectEmail(){
+    const r = document.createRange(); r.selectNodeContents(document.getElementById('email'));
+    const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+  }
+})();
+</script>
+
+</body>
+</html>
